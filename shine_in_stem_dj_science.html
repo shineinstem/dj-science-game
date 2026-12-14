@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shine in STEM: DJ Science</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0b0c10;
+      --bg-card: #181429;
+      --neon-cyan: #00f5d4;
+      --neon-purple: #9b5de5;
+      --neon-gold: #ffd166;
+      --neon-pink: #f15bb5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f4f4f8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(155, 93, 229, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.12) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Glowing Cyber-Studio Borders & Cards */
+    .cyber-card {
+      background: linear-gradient(145deg, rgba(24, 20, 41, 0.95), rgba(16, 14, 28, 0.98));
+      border: 1px solid rgba(155, 93, 229, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 1.25rem;
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.35), inset 0 0 10px rgba(0, 245, 212, 0.12);
+      border-color: var(--neon-cyan) !important;
+    }
+
+    .glow-purple {
+      box-shadow: 0 0 18px rgba(155, 93, 229, 0.4), inset 0 0 10px rgba(155, 93, 229, 0.15);
+      border-color: var(--neon-purple) !important;
+    }
+
+    .glow-gold {
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.4), inset 0 0 10px rgba(255, 209, 102, 0.15);
+      border-color: var(--neon-gold) !important;
+    }
+
+    /* Tactile Studio Buttons */
+    .btn-studio {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-studio:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #0d0b18;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      outline: none;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid #0b0c10;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].slider-cyan::-webkit-slider-thumb {
+      background: var(--neon-cyan);
+      box-shadow: 0 0 14px var(--neon-cyan);
+    }
+
+    input[type="range"].slider-gold::-webkit-slider-thumb {
+      background: var(--neon-gold);
+      box-shadow: 0 0 14px var(--neon-gold);
+    }
+
+    /* Turntable Spin Animation */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 3s linear infinite;
+    }
+
+    /* Subwoofer Shake Animation */
+    @keyframes roomShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-6px, 4px) rotate(-0.8deg); }
+      30% { transform: translate(6px, -4px) rotate(0.8deg); }
+      45% { transform: translate(-5px, -3px) rotate(-0.5deg); }
+      60% { transform: translate(5px, 3px) rotate(0.5deg); }
+      75% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+    }
+
+    .shake-active {
+      animation: roomShake 0.45s ease-in-out infinite;
+    }
+
+    /* Pulse Ring */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.08); opacity: 0.35; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+
+    .ring-pulse {
+      animation: pulseRing 2s infinite ease-in-out;
+    }
+
+    /* Canvas responsive styling */
+    canvas {
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#00f5d4] selection:text-[#0b0c10]">
+
+  <!-- Persistent Top HUD / Progress & Audio Bar -->
+  <header id="top-hud" class="sticky top-0 z-40 backdrop-blur-md bg-[#0b0c10]/85 border-b border-[#9b5de5]/30 px-3 sm:px-6 py-3 hidden">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Player Tag -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f5d4] to-[#9b5de5] flex items-center justify-center font-display font-black text-[#0b0c10] text-sm shadow-lg">
+          DJ
+        </div>
+        <div>
+          <div class="font-display text-xs sm:text-sm font-bold tracking-wider text-[#00f5d4]">SHINE IN STEM</div>
+          <div id="hud-dj-name" class="text-xs text-gray-300 font-semibold">Apprentice DJ</div>
+        </div>
+      </div>
+
+      <!-- 4-Act Progress Bar -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="flex justify-between text-[11px] font-bold uppercase tracking-wider mb-1">
+          <span id="hud-act-label" class="text-[#ffd166]">Act 1: Pirate Radio</span>
+          <span id="hud-xp" class="text-[#00f5d4]">0 XP</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#181429] rounded-full overflow-hidden border border-white/10">
+          <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-[#00f5d4] via-[#9b5de5] to-[#ffd166] transition-all duration-500 rounded-full" style="width: 15%"></div>
+        </div>
+      </div>
+
+      <!-- Sound Toggle -->
+      <button id="sound-toggle-btn" onclick="toggleAudioMute()" class="btn-studio px-3 py-2 rounded-xl bg-[#181429] border border-[#00f5d4]/40 text-xs font-bold flex items-center gap-1.5 text-[#00f5d4] hover:bg-[#00f5d4]/10">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">AUDIO ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Feedback Toast (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4 w-[92%] max-w-md">
+    <div id="toast-inner" class="rounded-2xl px-4 py-3 bg-[#181429] border-2 border-[#00f5d4] shadow-2xl flex items-center gap-3">
+      <span id="toast-emoji" class="text-2xl">⚡</span>
+      <p id="toast-msg" class="text-sm font-semibold text-white"></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- =========================================================
+         SCREEN 0: TITLE SCREEN
+         ========================================================= -->
+    <section id="screen-title" class="min-h-[82vh] flex flex-col items-center justify-center text-center">
+      <div class="cyber-card p-6 sm:p-12 w-full max-w-2xl relative overflow-hidden">
+        <!-- Decorative Top Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#9b5de5]/20 border border-[#9b5de5]/50 text-[#ffd166] text-xs font-display font-bold tracking-widest uppercase mb-6">
+          <span>⚡</span> Shine in STEM • Power Moves Series
+        </div>
+
+        <!-- Animated Vinyl Emblem -->
+        <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 rounded-full bg-gradient-to-tr from-[#0b0c10] via-[#1f1938] to-[#0b0c10] border-4 border-[#00f5d4] shadow-[0_0_30px_rgba(0,245,212,0.4)] flex items-center justify-center vinyl-spinning">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#9b5de5] to-[#ffd166] flex items-center justify-center">
+            <div class="w-3 h-3 rounded-full bg-[#0b0c10]"></div>
+          </div>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-black tracking-tight text-white mb-3 leading-tight">
+          SHINE IN STEM:<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f5d4] via-[#9b5de5] to-[#ffd166]">
+            DJ SCIENCE
+          </span>
+        </h1>
+
+        <p class="text-gray-300 text-base sm:text-lg max-w-lg mx-auto mb-8 font-medium">
+          Become a Sound Engineer. <span class="text-[#00f5d4] font-semibold">Build Beats.</span> <span class="text-[#ffd166] font-semibold">Learn the Science.</span>
+          <span class="block text-xs text-gray-400 mt-1">Interactive Sound Lab • Ages 9–12</span>
+        </p>
+
+        <!-- Player Name Input -->
+        <div class="max-w-sm mx-auto mb-6 text-left">
+          <label for="player-name-input" class="block text-xs font-display uppercase tracking-wider text-[#00f5d4] mb-2">
+            Enter Your DJ Name (Optional)
+          </label>
+          <input
+            id="player-name-input"
+            type="text"
+            maxlength="22"
+            placeholder="e.g. DJ Nova, BeatMaster..."
+            class="w-full px-4 py-3.5 rounded-xl bg-[#0b0c10] border-2 border-[#9b5de5]/50 text-white placeholder-gray-500 font-semibold focus:outline-none focus:border-[#00f5d4] transition-colors"
+          />
+        </div>
+
+        <!-- Start Mission Button -->
+        <button
+          onclick="startMission()"
+          class="btn-studio w-full max-w-sm py-4 px-8 rounded-2xl bg-gradient-to-r from-[#00f5d4] to-[#9b5de5] text-[#0b0c10] font-display font-black text-lg tracking-wider shadow-[0_0_25px_rgba(0,245,212,0.45)] hover:brightness-110"
+        >
+          ▶ START MISSION
+        </button>
+
+        <p class="text-xs text-gray-400 mt-4">🎧 Turn up your device volume for real synthesized sound waves!</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 1: PIRATE RADIO ERA
+         ========================================================= -->
+    <section id="screen-act1" class="hidden space-y-8">
+      <!-- Act Header -->
+      <div class="cyber-card p-6 border-l-4 border-l-[#00f5d4]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-[#00f5d4]">Act 1 of 4 • Secret Signals</span>
+          <span class="px-3 py-1 rounded-full bg-[#00f5d4]/15 text-[#00f5d4] text-xs font-bold">Radio Waves & Sound Physics</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-white">PIRATE RADIO ERA: HOW DJS HACKED THE AIRWAVES</h2>
+        <p class="text-gray-300 text-sm sm:text-base mt-2">
+          Before Wi-Fi and streaming, DJs engineered secret radio stations to beam music through the air. Set up your pirate transmitter and control the sound waves!
+        </p>
+      </div>
+
+      <!-- PART A: Choose Your Pirate Hideout -->
+      <div class="cyber-card p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-[#ffd166]">1A. CHOOSE YOUR PIRATE HIDEOUT</h3>
+          <span id="hideout-status" class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-gray-300">Select a location</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Rooftop -->
+          <button onclick="selectHideout('rooftop')" id="card-rooftop" class="btn-studio text-left p-5 rounded-2xl bg-[#0b0c10] border-2 border-white/10 hover:border-[#00f5d4] transition-all">
+            <div class="text-3xl mb-2">🏙️</div>
+            <div class="font-display font-bold text-white text-base mb-1">ROOFTOP TOWER</div>
+            <p class="text-xs text-gray-400">High above the city with clear line-of-sight for radio antennas.</p>
+          </button>
+
+          <!-- Basement -->
+          <button onclick="selectHideout('basement')" id="card-basement" class="btn-studio text-left p-5 rounded-2xl bg-[#0b0c10] border-2 border-white/10 hover:border-[#9b5de5] transition-all">
+            <div class="text-3xl mb-2">🧱</div>
+            <div class="font-display font-bold text-white text-base mb-1">UNDERGROUND BASEMENT</div>
+            <p class="text-xs text-gray-400">Hidden from signal trackers, surrounded by thick concrete walls.</p>
+          </button>
+
+          <!-- Secret Van -->
+          <button onclick="selectHideout('van')" id="card-van" class="btn-studio text-left p-5 rounded-2xl bg-[#0b0c10] border-2 border-white/10 hover:border-[#ffd166] transition-all">
+            <div class="text-3xl mb-2">🚐</div>
+            <div class="font-display font-bold text-white text-base mb-1">SECRET MOBILE VAN</div>
+            <p class="text-xs text-gray-400">On the move around town with a portable roof antenna.</p>
+          </button>
+        </div>
+
+        <!-- Live Radio Propagation Canvas -->
+        <div class="rounded-2xl bg-[#07080c] border border-[#00f5d4]/30 p-3 relative overflow-hidden">
+          <canvas id="skyline-canvas" height="170"></canvas>
+          <div id="hideout-explanation" class="mt-3 p-3.5 rounded-xl bg-[#181429] border border-white/10 text-sm text-gray-200">
+            👆 Tap a pirate station location above to test how radio waves travel across the city!
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: The DJ = Scientist (Live Sound Wave Lab) -->
+      <div class="cyber-card p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-[#00f5d4]">1B. THE DJ = SCIENTIST (LIVE SOUND WAVE LAB)</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1">Hold the synth button or toggle Continuous Tone, then move the sliders to see and hear science!</p>
+          </div>
+          <button id="wave-power-btn" onclick="toggleOscillator()" class="btn-studio px-5 py-3 rounded-xl bg-[#00f5d4] text-[#0b0c10] font-display font-black text-xs sm:text-sm shadow-[0_0_15px_rgba(0,245,212,0.4)]">
+            🔊 TURN SYNTH ON
+          </button>
+        </div>
+
+        <!-- Real-Time Oscilloscope Canvas -->
+        <div class="rounded-2xl bg-[#07080c] border-2 border-[#9b5de5]/50 p-3 relative">
+          <div class="flex justify-between text-[11px] font-display text-gray-400 mb-1 px-1">
+            <span>OSCILLOSCOPE VISUALIZER</span>
+            <span id="wave-readout" class="text-[#00f5d4]">220 Hz • 50% Volume</span>
+          </div>
+          <canvas id="oscilloscope-canvas" height="180"></canvas>
+        </div>
+
+        <!-- Interactive Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Amplitude Slider -->
+          <div class="p-4 rounded-2xl bg-[#0b0c10] border border-[#ffd166]/30 space-y-3">
+            <div class="flex justify-between items-center">
+              <label for="amp-slider" class="font-display font-bold text-sm text-[#ffd166]">
+                AMPLITUDE = VOLUME
+              </label>
+              <span id="amp-val-label" class="px-2.5 py-0.5 rounded-lg bg-[#ffd166]/20 text-[#ffd166] font-bold text-xs">50%</span>
+            </div>
+            <input id="amp-slider" type="range" min="10" max="100" value="50" oninput="updateWaveParams()" class="studio-slider slider-gold" />
+            <p class="text-xs text-gray-400">Bigger wave height = Louder sound energy!</p>
+          </div>
+
+          <!-- Frequency Slider -->
+          <div class="p-4 rounded-2xl bg-[#0b0c10] border border-[#00f5d4]/30 space-y-3">
+            <div class="flex justify-between items-center">
+              <label for="freq-slider" class="font-display font-bold text-sm text-[#00f5d4]">
+                FREQUENCY = PITCH
+              </label>
+              <span id="freq-val-label" class="px-2.5 py-0.5 rounded-lg bg-[#00f5d4]/20 text-[#00f5d4] font-bold text-xs">220 Hz</span>
+            </div>
+            <input id="freq-slider" type="range" min="110" max="880" value="220" oninput="updateWaveParams()" class="studio-slider slider-cyan" />
+            <p class="text-xs text-gray-400">Faster waves = Higher pitch • Slower waves = Deeper bass!</p>
+          </div>
+        </div>
+
+        <!-- 2 Mini Sound Challenges -->
+        <div class="p-5 rounded-2xl bg-[#120f22] border border-[#9b5de5]/40 space-y-3">
+          <div class="font-display text-xs font-bold uppercase tracking-wider text-[#9b5de5]">Lab Mission Objectives (Complete Both to Unlock Act 2)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="quest-bass" class="p-3.5 rounded-xl bg-[#0b0c10] border border-white/10 flex items-center gap-3 transition-all">
+              <span id="quest-bass-icon" class="text-xl">⬜</span>
+              <div class="text-xs">
+                <div class="font-bold text-white">1. Tune a Deep Bass Wave</div>
+                <div class="text-gray-400">Set Frequency below 180 Hz & Amplitude above 75%</div>
+              </div>
+            </div>
+            <div id="quest-treble" class="p-3.5 rounded-xl bg-[#0b0c10] border border-white/10 flex items-center gap-3 transition-all">
+              <span id="quest-treble-icon" class="text-xl">⬜</span>
+              <div class="text-xs">
+                <div class="font-bold text-white">2. Beam a High-Pitch Rooftop Signal</div>
+                <div class="text-gray-400">Set Frequency above 650 Hz with Synth ON</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Act Button -->
+        <div class="flex justify-end">
+          <button
+            id="btn-to-act2"
+            onclick="goToAct(2)"
+            disabled
+            class="btn-studio px-7 py-4 rounded-2xl font-display font-black text-sm tracking-wider bg-gray-700 text-gray-400 cursor-not-allowed transition-all"
+          >
+            COMPLETE LAB MISSIONS TO UNLOCK ACT 2 🔒
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 2: DIGITAL DJ ERA
+         ========================================================= -->
+    <section id="screen-act2" class="hidden space-y-8">
+      <div class="cyber-card p-6 border-l-4 border-l-[#9b5de5]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-[#9b5de5]">Act 2 of 4 • DJs Went Global</span>
+          <span class="px-3 py-1 rounded-full bg-[#9b5de5]/20 text-[#9b5de5] text-xs font-bold">Digital Signals & Bass Energy</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-white">DIGITAL DJ ERA: FROM BEDROOM TO THE WORLD</h2>
+        <p class="text-gray-300 text-sm sm:text-base mt-2">
+          Turntables evolved into digital software, turning sound waves into binary data (<span class="text-[#00f5d4] font-mono">010101</span>) streamed worldwide in seconds!
+        </p>
+      </div>
+
+      <!-- PART A: Match the DJ Move (Interactive Console) -->
+      <div class="cyber-card p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-[#00f5d4]">2A. MATCH THE DJ MOVE</h3>
+            <p class="text-xs sm:text-sm text-gray-300">Tap a <strong>DJ Action</strong> on the left, then tap its matching <strong>STEM Effect</strong> on the right to power up the turntables!</p>
+          </div>
+          <!-- Dual Glowing Turntables Status -->
+          <div class="flex items-center gap-3 bg-[#0b0c10] px-4 py-2 rounded-2xl border border-white/10">
+            <div id="turntable-1" class="w-9 h-9 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs font-bold text-gray-500">💿</div>
+            <div class="text-xs font-display font-bold text-gray-300"><span id="match-count">0</span>/4 LINKED</div>
+            <div id="turntable-2" class="w-9 h-9 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs font-bold text-gray-500">💿</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <!-- Left Column: DJ Actions -->
+          <div class="space-y-3">
+            <div class="text-xs font-display uppercase tracking-wider text-[#ffd166] mb-1">1. Select DJ Action</div>
+            <button onclick="selectActionCard('vol_up')" id="act-card-vol_up" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#ffd166]">
+              <span>🔊 Turn volume UP</span>
+              <span class="text-xs text-gray-400">ACTION 1</span>
+            </button>
+            <button onclick="selectActionCard('pitch_high')" id="act-card-pitch_high" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#ffd166]">
+              <span>⬆️ Make sound HIGHER</span>
+              <span class="text-xs text-gray-400">ACTION 2</span>
+            </button>
+            <button onclick="selectActionCard('pitch_low')" id="act-card-pitch_low" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#ffd166]">
+              <span>⬇️ Make sound LOWER</span>
+              <span class="text-xs text-gray-400">ACTION 3</span>
+            </button>
+            <button onclick="selectActionCard('stream')" id="act-card-stream" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#ffd166]">
+              <span>🌐 Stream music online</span>
+              <span class="text-xs text-gray-400">ACTION 4</span>
+            </button>
+          </div>
+
+          <!-- Right Column: STEM Effects -->
+          <div class="space-y-3">
+            <div class="text-xs font-display uppercase tracking-wider text-[#00f5d4] mb-1">2. Connect STEM Effect</div>
+            <button onclick="selectEffectCard('pitch_low')" id="eff-card-pitch_low" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#00f5d4]">
+              <span>📉 Lower frequency</span>
+              <span class="text-xs text-gray-400">EFFECT A</span>
+            </button>
+            <button onclick="selectEffectCard('stream')" id="eff-card-stream" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#00f5d4]">
+              <span>📡 Digital signal (010101)</span>
+              <span class="text-xs text-gray-400">EFFECT B</span>
+            </button>
+            <button onclick="selectEffectCard('vol_up')" id="eff-card-vol_up" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#00f5d4]">
+              <span>📈 Higher amplitude</span>
+              <span class="text-xs text-gray-400">EFFECT C</span>
+            </button>
+            <button onclick="selectEffectCard('pitch_high')" id="eff-card-pitch_high" class="btn-studio w-full p-4 rounded-xl bg-[#0b0c10] border-2 border-white/15 text-left font-bold text-sm flex items-center justify-between hover:border-[#00f5d4]">
+              <span>⚡ Higher frequency</span>
+              <span class="text-xs text-gray-400">EFFECT D</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: Room-Shaker Challenge (Bonus Question) -->
+      <div id="room-shaker-box" class="cyber-card p-6 space-y-5 transition-transform">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-[#ffd166]">Bonus Subwoofer Test</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">2B. WHAT MAKES THE ROOM SHAKE THE MOST?</h3>
+          </div>
+          <span id="shaker-badge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-gray-300">Test each setting!</span>
+        </div>
+
+        <!-- Visual Bedroom Studio Rig -->
+        <div class="p-5 rounded-2xl bg-[#0b0c10] border border-[#9b5de5]/40 flex flex-col sm:flex-row items-center justify-around gap-4 text-center">
+          <div id="prop-lamp" class="transition-transform text-4xl">💡<div class="text-[11px] text-gray-400 mt-1">Studio Lamp</div></div>
+          <div id="prop-subwoofer" class="w-24 h-24 rounded-2xl bg-[#181429] border-4 border-[#9b5de5] flex items-center justify-center shadow-lg transition-transform">
+            <div class="w-12 h-12 rounded-full bg-[#0b0c10] border-4 border-[#00f5d4] flex items-center justify-center">
+              <div class="w-4 h-4 rounded-full bg-[#ffd166]"></div>
+            </div>
+          </div>
+          <div id="prop-laptop" class="transition-transform text-4xl">💻<div class="text-[11px] text-gray-400 mt-1">DJ Laptop</div></div>
+        </div>
+
+        <!-- 3 Testable Answer Buttons -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="testRoomShaker('high_freq')" id="shaker-opt-high_freq" class="btn-studio p-4 rounded-2xl bg-[#0b0c10] border-2 border-white/15 text-left hover:border-[#00f5d4]">
+            <div class="font-display font-bold text-sm text-[#00f5d4] mb-1">A. High Frequency</div>
+            <p class="text-xs text-gray-400">Fast, high-pitched treble waves (800 Hz)</p>
+          </button>
+
+          <button onclick="testRoomShaker('sub_bass')" id="shaker-opt-sub_bass" class="btn-studio p-4 rounded-2xl bg-[#0b0c10] border-2 border-white/15 text-left hover:border-[#ffd166]">
+            <div class="font-display font-bold text-sm text-[#ffd166] mb-1">B. Low Frequency + High Amplitude</div>
+            <p class="text-xs text-gray-400">Deep, powerful sub-bass waves (65 Hz + Max Volume)</p>
+          </button>
+
+          <button onclick="testRoomShaker('low_amp')" id="shaker-opt-low_amp" class="btn-studio p-4 rounded-2xl bg-[#0b0c10] border-2 border-white/15 text-left hover:border-[#9b5de5]">
+            <div class="font-display font-bold text-sm text-[#9b5de5] mb-1">C. Low Amplitude</div>
+            <p class="text-xs text-gray-400">Tiny, quiet sound waves (15% Volume)</p>
+          </button>
+        </div>
+
+        <div id="shaker-feedback" class="p-3.5 rounded-xl bg-[#120f22] border border-white/10 text-xs sm:text-sm text-gray-300">
+          🔊 Tap any option above to fire the studio subwoofer and feel the physics!
+        </div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button onclick="goToAct(1)" class="btn-studio px-4 py-3 rounded-xl bg-white/5 text-gray-300 text-xs font-bold hover:bg-white/10">
+            ← Back to Act 1
+          </button>
+          <button
+            id="btn-to-act3"
+            onclick="goToAct(3)"
+            disabled
+            class="btn-studio px-7 py-4 rounded-2xl font-display font-black text-sm tracking-wider bg-gray-700 text-gray-400 cursor-not-allowed transition-all"
+          >
+            COMPLETE ACT 2 TO UNLOCK ACT 3 🔒
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 3: THE FUTURE OF SOUND
+         ========================================================= -->
+    <section id="screen-act3" class="hidden space-y-8">
+      <div class="cyber-card p-6 border-l-4 border-l-[#ffd166]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-[#ffd166]">Act 3 of 4 • The Future Is Yours</span>
+          <span class="px-3 py-1 rounded-full bg-[#ffd166]/20 text-[#ffd166] text-xs font-bold">Engineering & Design</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-white">BUILD THE FUTURE DJ BOOTH</h2>
+        <p class="text-gray-300 text-sm sm:text-base mt-2">
+          Science + Creativity + Technology = Endless Possibilities. Customize your futuristic booth, then use your STEM Scanners to tag Frequency and Amplitude gear!
+        </p>
+      </div>
+
+      <!-- PART A: Modular Booth Builder -->
+      <div class="cyber-card p-6 space-y-6">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-[#00f5d4]">3A. CUSTOMIZE YOUR 4 BOOTH MODULES</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Slot 1: Sound Input -->
+          <div class="p-4 rounded-2xl bg-[#0b0c10] border border-white/10 space-y-2.5">
+            <div class="text-xs font-display font-bold text-[#9b5de5] uppercase">1. Sound Input Gear</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setBoothOption('input', 'Mixer / Controller', '🎛️')" id="opt-input-0" class="btn-studio p-3 rounded-xl border-2 border-[#00f5d4] bg-[#00f5d4]/15 text-xs font-bold text-white text-center">
+                🎛️ Mixer / Controller
+              </button>
+              <button onclick="setBoothOption('input', 'Microphone', '🎙️')" id="opt-input-1" class="btn-studio p-3 rounded-xl border-2 border-white/10 bg-[#181429] text-xs font-bold text-gray-300 text-center">
+                🎙️ Microphone
+              </button>
+            </div>
+          </div>
+
+          <!-- Slot 2: Broadcast Reach -->
+          <div class="p-4 rounded-2xl bg-[#0b0c10] border border-white/10 space-y-2.5">
+            <div class="text-xs font-display font-bold text-[#00f5d4] uppercase">2. How Music Reaches People</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setBoothOption('reach', 'Internet Stream', '🌐')" id="opt-reach-0" class="btn-studio p-3 rounded-xl border-2 border-[#00f5d4] bg-[#00f5d4]/15 text-xs font-bold text-white text-center">
+                🌐 Internet Stream
+              </button>
+              <button onclick="setBoothOption('reach', 'Radio Tower', '📡')" id="opt-reach-1" class="btn-studio p-3 rounded-xl border-2 border-white/10 bg-[#181429] text-xs font-bold text-gray-300 text-center">
+                📡 Radio Tower
+              </button>
+            </div>
+          </div>
+
+          <!-- Slot 3: Power Source -->
+          <div class="p-4 rounded-2xl bg-[#0b0c10] border border-white/10 space-y-2.5">
+            <div class="text-xs font-display font-bold text-[#ffd166] uppercase">3. What Powers Your Booth?</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setBoothOption('power', 'Solar Energy', '☀️')" id="opt-power-0" class="btn-studio p-3 rounded-xl border-2 border-[#00f5d4] bg-[#00f5d4]/15 text-xs font-bold text-white text-center">
+                ☀️ Solar Energy
+              </button>
+              <button onclick="setBoothOption('power', 'Battery Pack', '🔋')" id="opt-power-1" class="btn-studio p-3 rounded-xl border-2 border-white/10 bg-[#181429] text-xs font-bold text-gray-300 text-center">
+                🔋 Battery Pack
+              </button>
+            </div>
+          </div>
+
+          <!-- Slot 4: Audience -->
+          <div class="p-4 rounded-2xl bg-[#0b0c10] border border-white/10 space-y-2.5">
+            <div class="text-xs font-display font-bold text-[#f15bb5] uppercase">4. Who Is Listening?</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setBoothOption('audience', 'Millions Online', '🌍')" id="opt-audience-0" class="btn-studio p-3 rounded-xl border-2 border-[#00f5d4] bg-[#00f5d4]/15 text-xs font-bold text-white text-center">
+                🌍 Millions Online
+              </button>
+              <button onclick="setBoothOption('audience', 'Just Me (Studio)', '🎧')" id="opt-audience-1" class="btn-studio p-3 rounded-xl border-2 border-white/10 bg-[#181429] text-xs font-bold text-gray-300 text-center">
+                🎧 Just Me (Studio)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: Interactive Visual Booth Stage + Science Scanner -->
+        <div class="p-5 rounded-2xl bg-[#07080c] border-2 border-[#9b5de5]/50 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-display text-base sm:text-lg font-bold text-[#ffd166]">3B. SCIENCE SCANNER: CIRCLE & STAR YOUR BOOTH</h4>
+              <p class="text-xs text-gray-300">Select a scanner tool below, then tap the matching module on your live stage!</p>
+            </div>
+
+            <!-- Scanner Tool Selector -->
+            <div class="flex gap-2">
+              <button onclick="setScannerTool('frequency')" id="tool-freq-btn" class="btn-studio px-3.5 py-2 rounded-xl bg-[#00f5d4] text-[#0b0c10] font-display font-bold text-xs flex items-center gap-1.5">
+                ⭕ FREQUENCY RING
+              </button>
+              <button onclick="setScannerTool('amplitude')" id="tool-amp-btn" class="btn-studio px-3.5 py-2 rounded-xl bg-[#181429] border border-[#ffd166]/50 text-[#ffd166] font-display font-bold text-xs flex items-center gap-1.5">
+                ⭐ AMPLITUDE STAR
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Stage Preview Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <!-- Stage Module 1: Input/Power (Amplitude) -->
+            <button onclick="scanModule('input')" id="stage-mod-input" class="btn-studio relative p-4 rounded-2xl bg-[#181429] border-2 border-white/15 flex flex-col items-center text-center">
+              <span id="badge-mod-input" class="absolute -top-2.5 -right-2.5 text-xl hidden">⭐</span>
+              <span id="stage-icon-input" class="text-3xl mb-1.5">🎛️</span>
+              <span class="text-[10px] font-display text-gray-400 uppercase">Sound Control</span>
+              <span id="stage-text-input" class="text-xs font-bold text-white mt-0.5">Mixer / Controller</span>
+            </button>
+
+            <!-- Stage Module 2: Broadcast Reach (Frequency) -->
+            <button onclick="scanModule('reach')" id="stage-mod-reach" class="btn-studio relative p-4 rounded-2xl bg-[#181429] border-2 border-white/15 flex flex-col items-center text-center">
+              <span id="badge-mod-reach" class="absolute -top-2.5 -right-2.5 text-xl hidden">⭕</span>
+              <span id="stage-icon-reach" class="text-3xl mb-1.5">🌐</span>
+              <span class="text-[10px] font-display text-gray-400 uppercase">Signal Broadcast</span>
+              <span id="stage-text-reach" class="text-xs font-bold text-white mt-0.5">Internet Stream</span>
+            </button>
+
+            <!-- Stage Module 3: Power Source (Amplitude/Energy) -->
+            <button onclick="scanModule('power')" id="stage-mod-power" class="btn-studio relative p-4 rounded-2xl bg-[#181429] border-2 border-white/15 flex flex-col items-center text-center">
+              <span id="badge-mod-power" class="absolute -top-2.5 -right-2.5 text-xl hidden">⭐</span>
+              <span id="stage-icon-power" class="text-3xl mb-1.5">☀️</span>
+              <span class="text-[10px] font-display text-gray-400 uppercase">Energy Core</span>
+              <span id="stage-text-power" class="text-xs font-bold text-white mt-0.5">Solar Energy</span>
+            </button>
+
+            <!-- Stage Module 4: Audience -->
+            <button onclick="scanModule('audience')" id="stage-mod-audience" class="btn-studio relative p-4 rounded-2xl bg-[#181429] border-2 border-white/15 flex flex-col items-center text-center">
+              <span id="badge-mod-audience" class="absolute -top-2.5 -right-2.5 text-xl hidden">⭕</span>
+              <span id="stage-icon-audience" class="text-3xl mb-1.5">🌍</span>
+              <span class="text-[10px] font-display text-gray-400 uppercase">Global Reach</span>
+              <span id="stage-text-audience" class="text-xs font-bold text-white mt-0.5">Millions Online</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-xs pt-1">
+            <span id="scan-freq-status" class="text-gray-400">⭕ Frequency Ring: <strong class="text-white">Not placed yet</strong> (Hint: Tap Broadcast/Signal!)</span>
+            <span id="scan-amp-status" class="text-gray-400">⭐ Amplitude Star: <strong class="text-white">Not placed yet</strong> (Hint: Tap Mixer or Energy!)</span>
+          </div>
+        </div>
+
+        <!-- Custom Invention Input -->
+        <div class="p-4 rounded-2xl bg-[#0b0c10] border border-[#00f5d4]/30">
+          <label for="custom-invention-input" class="block text-xs font-display font-bold uppercase tracking-wider text-[#00f5d4] mb-2">
+            🚀 What Custom Gadget Would You Invent For Your Booth?
+          </label>
+          <input
+            id="custom-invention-input"
+            type="text"
+            maxlength="40"
+            placeholder="e.g. Hologram Laser Deck, Anti-Gravity Subwoofers..."
+            class="w-full px-4 py-3 rounded-xl bg-[#181429] border border-white/15 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-[#00f5d4]"
+          />
+        </div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button onclick="goToAct(2)" class="btn-studio px-4 py-3 rounded-xl bg-white/5 text-gray-300 text-xs font-bold hover:bg-white/10">
+            ← Back to Act 2
+          </button>
+          <button
+            id="btn-to-act4"
+            onclick="goToAct(4)"
+            disabled
+            class="btn-studio px-7 py-4 rounded-2xl font-display font-black text-sm tracking-wider bg-gray-700 text-gray-400 cursor-not-allowed transition-all"
+          >
+            PLACE FREQUENCY RING & AMPLITUDE STAR TO FINISH 🔒
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL ACT (ACT 4): YOUR SOUND. YOUR POWER.
+         ========================================================= -->
+    <section id="screen-act4" class="hidden space-y-8">
+      <!-- Celebration Banner -->
+      <div class="cyber-card p-6 border-l-4 border-l-[#00f5d4] text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-[#00f5d4]">Final Act • Mission Complete!</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-1">YOUR SOUND. YOUR POWER.</h2>
+          <p class="text-gray-300 text-sm mt-1">You mastered Amplitude, Frequency, and Digital Signals. Perform your live set and download your Official STEM DJ Pass!</p>
+        </div>
+        <div class="px-5 py-3 rounded-2xl bg-[#ffd166]/15 border border-[#ffd166] text-center shrink-0">
+          <div class="text-[10px] font-display uppercase text-[#ffd166]">Total Score</div>
+          <div id="final-xp-display" class="font-display text-2xl font-black text-white">1000 XP</div>
+        </div>
+      </div>
+
+      <!-- LIVE 8-PAD DJ BEAT & SYNTH SAMPLER -->
+      <div class="cyber-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-[#ffd166]">🎹 LIVE 8-PAD DJ BEAT & SYNTH SAMPLER</h3>
+            <p class="text-xs text-gray-300">Tap the pads (or press keys 1–8) to perform your own live beat set!</p>
+          </div>
+          <span class="text-xs font-display text-[#00f5d4] px-3 py-1 rounded-full bg-[#00f5d4]/10 border border-[#00f5d4]/30">LIVE AUDIO ENGINE</span>
+        </div>
+
+        <!-- Live Mini Visualizer -->
+        <div class="rounded-xl bg-[#07080c] border border-white/10 p-2">
+          <canvas id="pad-visualizer" height="75"></canvas>
+        </div>
+
+        <!-- 8 Sound Pads Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button onclick="triggerPad(0)" id="pad-0" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#00f5d4]/60 hover:border-[#00f5d4] text-left">
+            <div class="flex justify-between text-xs text-[#00f5d4] font-display font-bold mb-1"><span>[1]</span><span>LOW FREQ</span></div>
+            <div class="font-display font-black text-white text-sm">🥁 KICK DRUM</div>
+          </button>
+
+          <button onclick="triggerPad(1)" id="pad-1" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#9b5de5]/60 hover:border-[#9b5de5] text-left">
+            <div class="flex justify-between text-xs text-[#9b5de5] font-display font-bold mb-1"><span>[2]</span><span>MAX AMP</span></div>
+            <div class="font-display font-black text-white text-sm">🔊 SUB-BASS</div>
+          </button>
+
+          <button onclick="triggerPad(2)" id="pad-2" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#ffd166]/60 hover:border-[#ffd166] text-left">
+            <div class="flex justify-between text-xs text-[#ffd166] font-display font-bold mb-1"><span>[3]</span><span>SNAP</span></div>
+            <div class="font-display font-black text-white text-sm">💥 SNARE HIT</div>
+          </button>
+
+          <button onclick="triggerPad(3)" id="pad-3" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#f15bb5]/60 hover:border-[#f15bb5] text-left">
+            <div class="flex justify-between text-xs text-[#f15bb5] font-display font-bold mb-1"><span>[4]</span><span>HIGH FREQ</span></div>
+            <div class="font-display font-black text-white text-sm">✨ HI-HAT</div>
+          </button>
+
+          <button onclick="triggerPad(4)" id="pad-4" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#00f5d4]/60 hover:border-[#00f5d4] text-left">
+            <div class="flex justify-between text-xs text-[#00f5d4] font-display font-bold mb-1"><span>[5]</span><span>880 HZ</span></div>
+            <div class="font-display font-black text-white text-sm">🎹 HIGH SYNTH</div>
+          </button>
+
+          <button onclick="triggerPad(5)" id="pad-5" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#9b5de5]/60 hover:border-[#9b5de5] text-left">
+            <div class="flex justify-between text-xs text-[#9b5de5] font-display font-bold mb-1"><span>[6]</span><span>SWEEP</span></div>
+            <div class="font-display font-black text-white text-sm">📉 BASS DROP</div>
+          </button>
+
+          <button onclick="triggerPad(6)" id="pad-6" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#ffd166]/60 hover:border-[#ffd166] text-left">
+            <div class="flex justify-between text-xs text-[#ffd166] font-display font-bold mb-1"><span>[7]</span><span>SIGNAL</span></div>
+            <div class="font-display font-black text-white text-sm">🛸 LASER BEAM</div>
+          </button>
+
+          <button onclick="triggerPad(7)" id="pad-7" class="btn-studio p-4 rounded-2xl bg-gradient-to-br from-[#1f1938] to-[#120f22] border-2 border-[#f15bb5]/60 hover:border-[#f15bb5] text-left">
+            <div class="flex justify-between text-xs text-[#f15bb5] font-display font-bold mb-1"><span>[8]</span><span>CHORD</span></div>
+            <div class="font-display font-black text-white text-sm">🎺 DJ CHIME</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- OFFICIAL SHINE IN STEM: DJ PASS CARD -->
+      <div class="cyber-card p-6 sm:p-8 border-2 border-[#00f5d4] bg-gradient-to-br from-[#181429] via-[#100d1f] to-[#181429] space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <div class="text-xs font-display font-bold tracking-widest text-[#ffd166] uppercase">Official Credential • Power Moves Series</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-black text-white mt-0.5">SHINE IN STEM: DJ PASS</h3>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-[#00f5d4]/20 border border-[#00f5d4] font-display font-bold text-xs text-[#00f5d4]">
+            CERTIFIED SOUND ENGINEER
+          </div>
+        </div>
+
+        <!-- Identity Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3 bg-[#0b0c10]/80 p-5 rounded-2xl border border-white/10">
+            <div>
+              <div class="text-[11px] font-display uppercase text-gray-400">DJ Identity</div>
+              <div id="pass-dj-name" class="font-display text-2xl font-black text-[#00f5d4]">Apprentice DJ</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
+              <div>
+                <span class="text-gray-400 block">Pirate Hideout:</span>
+                <strong id="pass-hideout" class="text-white">Rooftop Tower</strong>
+              </div>
+              <div>
+                <span class="text-gray-400 block">Sound Input:</span>
+                <strong id="pass-input" class="text-white">Mixer / Controller</strong>
+              </div>
+              <div>
+                <span class="text-gray-400 block">Broadcast Reach:</span>
+                <strong id="pass-reach" class="text-white">Internet Stream</strong>
+              </div>
+              <div>
+                <span class="text-gray-400 block">Booth Power:</span>
+                <strong id="pass-power" class="text-white">Solar Energy</strong>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-white/10 text-xs">
+              <span class="text-gray-400 block">Custom STEM Invention:</span>
+              <strong id="pass-invention" class="text-[#ffd166]">Hologram Soundwave Synthesizer</strong>
+            </div>
+          </div>
+
+          <!-- 4 Unlocked STEM DJ Badges -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#0b0c10]/80 border border-[#00f5d4]/40">
+              <div class="text-2xl mb-1">🎧</div>
+              <div class="font-display font-bold text-xs text-[#00f5d4]">DJ</div>
+              <p class="text-[11px] text-gray-300 mt-0.5">You mix the vibes & rhythm.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#0b0c10]/80 border border-[#9b5de5]/40">
+              <div class="text-2xl mb-1">🔬</div>
+              <div class="font-display font-bold text-xs text-[#9b5de5]">SCIENTIST</div>
+              <p class="text-[11px] text-gray-300 mt-0.5">You understand waves & pitch.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#0b0c10]/80 border border-[#ffd166]/40">
+              <div class="text-2xl mb-1">💡</div>
+              <div class="font-display font-bold text-xs text-[#ffd166]">CREATOR</div>
+              <p class="text-[11px] text-gray-300 mt-0.5">You turn ideas into sound.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#0b0c10]/80 border border-[#f15bb5]/40">
+              <div class="text-2xl mb-1">🌍</div>
+              <div class="font-display font-bold text-xs text-[#f15bb5]">CONNECTOR</div>
+              <p class="text-[11px] text-gray-300 mt-0.5">You bring people together.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download & Replay Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button onclick="resetGame()" class="btn-studio px-5 py-3.5 rounded-2xl bg-white/10 text-white font-display font-bold text-xs hover:bg-white/15">
+            🔄 PLAY AGAIN
+          </button>
+
+          <button onclick="downloadDJPass()" class="btn-studio px-7 py-4 rounded-2xl bg-gradient-to-r from-[#00f5d4] via-[#9b5de5] to-[#ffd166] text-[#0b0c10] font-display font-black text-sm tracking-wider shadow-[0_0_25px_rgba(0,245,212,0.45)] hover:brightness-110">
+            ⬇️ DOWNLOAD DJ PASS (PNG)
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       STATE MANAGEMENT & GAME DATA
+       ========================================================================= */
+    const gameState = {
+      djName: 'Apprentice DJ',
+      xp: 0,
+      currentAct: 0,
+      audioMuted: false,
+
+      // Act 1 state
+      hideout: null,
+      oscillatorActive: false,
+      amplitude: 50,
+      frequency: 220,
+      questBassDone: false,
+      questTrebleDone: false,
+
+      // Act 2 state
+      selectedAction: null,
+      matchedPairs: {},
+      shakerSolved: false,
+
+      // Act 3 state
+      booth: {
+        input: 'Mixer / Controller',
+        reach: 'Internet Stream',
+        power: 'Solar Energy',
+        audience: 'Millions Online'
+      },
+      scannerTool: 'frequency', // 'frequency' | 'amplitude'
+      freqScanned: false,
+      ampScanned: false,
+      customInvention: ''
+    };
+
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZER ENGINE (Zero external files required)
+       ========================================================================= */
+    let audioCtx = null;
+    let labOsc = null;
+    let labGain = null;
+    let padPulseEnergy = 0;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudioMute() {
+      gameState.audioMuted = !gameState.audioMuted;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (gameState.audioMuted) {
+        icon.textContent = '🔇';
+        label.textContent = 'MUTED';
+        if (labGain && audioCtx) {
+          labGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+        }
+      } else {
+        icon.textContent = '🔊';
+        label.textContent = 'AUDIO ON';
+        if (gameState.oscillatorActive && labGain && audioCtx) {
+          labGain.gain.setTargetAtTime((gameState.amplitude / 100) * 0.25, audioCtx.currentTime, 0.03);
+        }
+      }
+    }
+
+    // UI Click / Success / Error Synth Tones
+    function playUISound(type) {
+      if (gameState.audioMuted) return;
+      try {
+        initAudioContext();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.08);
+          osc.frequency.setValueAtTime(659.25, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    // Continuous Lab Oscillator for Act 1B
+    function toggleOscillator() {
+      initAudioContext();
+      const btn = document.getElementById('wave-power-btn');
+
+      if (!gameState.oscillatorActive) {
+        labOsc = audioCtx.createOscillator();
+        labGain = audioCtx.createGain();
+        labOsc.type = 'sine';
+        labOsc.frequency.setValueAtTime(gameState.frequency, audioCtx.currentTime);
+
+        const targetVol = gameState.audioMuted ? 0 : (gameState.amplitude / 100) * 0.25;
+        labGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        labGain.gain.exponentialRampToValueAtTime(Math.max(0.001, targetVol), audioCtx.currentTime + 0.08);
+
+        labOsc.connect(labGain);
+        labGain.connect(audioCtx.destination);
+        labOsc.start();
+
+        gameState.oscillatorActive = true;
+        btn.textContent = '⏹️ TURN SYNTH OFF';
+        btn.classList.remove('bg-[#00f5d4]');
+        btn.classList.add('bg-[#f15bb5]', 'text-white');
+        checkLabQuests();
+      } else {
+        stopOscillator();
+      }
+    }
+
+    function stopOscillator() {
+      if (labOsc && audioCtx) {
+        try {
+          labGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.03);
+          labOsc.stop(audioCtx.currentTime + 0.06);
+        } catch (e) {}
+      }
+      labOsc = null;
+      labGain = null;
+      gameState.oscillatorActive = false;
+      const btn = document.getElementById('wave-power-btn');
+      if (btn) {
+        btn.textContent = '🔊 TURN SYNTH ON';
+        btn.classList.remove('bg-[#f15bb5]', 'text-white');
+        btn.classList.add('bg-[#00f5d4]');
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION, TOASTS & XP
+       ========================================================================= */
+    function showToast(emoji, message, borderColor = '#00f5d4') {
+      const box = document.getElementById('toast-box');
+      const inner = document.getElementById('toast-inner');
+      document.getElementById('toast-emoji').textContent = emoji;
+      document.getElementById('toast-msg').textContent = message;
+      inner.style.borderColor = borderColor;
+
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3200);
+    }
+
+    function addXP(amount) {
+      gameState.xp += amount;
+      document.getElementById('hud-xp').textContent = `${gameState.xp} XP`;
+    }
+
+    function startMission() {
+      initAudioContext();
+      playUISound('success');
+      const rawName = document.getElementById('player-name-input').value.trim();
+      if (rawName) {
+        gameState.djName = rawName;
+      }
+      document.getElementById('hud-dj-name').textContent = gameState.djName;
+      document.getElementById('top-hud').classList.remove('hidden');
+      addXP(100);
+      goToAct(1);
+      showToast('🎧', `Welcome to the studio, ${gameState.djName}!`, '#00f5d4');
+    }
+
+    function goToAct(actNum) {
+      stopOscillator();
+      playUISound('click');
+      gameState.currentAct = actNum;
+
+      // Hide all sections
+      ['screen-title', 'screen-act1', 'screen-act2', 'screen-act3', 'screen-act4'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      // Show active section
+      document.getElementById(`screen-act${actNum}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Update HUD
+      const labels = {
+        1: 'Act 1: Pirate Radio',
+        2: 'Act 2: Digital DJ Era',
+        3: 'Act 3: Future Booth',
+        4: 'Final Act: Certified DJ'
+      };
+      const widths = { 1: '25%', 2: '50%', 3: '75%', 4: '100%' };
+      document.getElementById('hud-act-label').textContent = labels[actNum];
+      document.getElementById('hud-progress-bar').style.width = widths[actNum];
+
+      // Resize canvases cleanly when screen opens
+      if (actNum === 1) {
+        resizeCanvas('skyline-canvas');
+        resizeCanvas('oscilloscope-canvas');
+      } else if (actNum === 4) {
+        populateFinalPass();
+        resizeCanvas('pad-visualizer');
+      }
+    }
+
+    /* =========================================================================
+       ACT 1 LOGIC: HIDEOUT RADIO WAVES & OSCILLOSCOPE LAB
+       ========================================================================= */
+    let radioPulseRadius = 0;
+
+    function selectHideout(choice) {
+      playUISound('click');
+      if (!gameState.hideout) addXP(100);
+      gameState.hideout = choice;
+      radioPulseRadius = 0;
+
+      // Reset card highlights
+      ['rooftop', 'basement', 'van'].forEach(id => {
+        const el = document.getElementById(`card-${id}`);
+        el.classList.remove('glow-cyan', 'glow-purple', 'glow-gold');
+      });
+
+      const statusBadge = document.getElementById('hideout-status');
+      const expBox = document.getElementById('hideout-explanation');
+
+      if (choice === 'rooftop') {
+        document.getElementById('card-rooftop').classList.add('glow-cyan');
+        statusBadge.textContent = '📡 Wide Range Active';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#00f5d4]/20 text-[#00f5d4]';
+        expBox.innerHTML = `<strong class="text-[#00f5d4]">ROOFTOP SCIENCE:</strong> High elevation gives radio waves a clear line-of-sight across the whole city with minimal interference!`;
+      } else if (choice === 'basement') {
+        document.getElementById('card-basement').classList.add('glow-purple');
+        statusBadge.textContent = '🛡️ Stealth Mode (Amp Boost Needed)';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#9b5de5]/20 text-[#9b5de5]';
+        expBox.innerHTML = `<strong class="text-[#9b5de5]">BASEMENT SCIENCE:</strong> Thick concrete walls absorb low-energy radio waves—pirate DJs had to boost <strong>Amplitude (Power)</strong> to push the signal out!`;
+      } else if (choice === 'van') {
+        document.getElementById('card-van').classList.add('glow-gold');
+        statusBadge.textContent = '🚐 Mobile Signal Active';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#ffd166]/20 text-[#ffd166]';
+        expBox.innerHTML = `<strong class="text-[#ffd166]">SECRET VAN SCIENCE:</strong> Driving to high hills lets a mobile antenna broadcast medium-range waves while staying undetected!`;
+      }
+    }
+
+    function updateWaveParams() {
+      const amp = parseInt(document.getElementById('amp-slider').value, 10);
+      const freq = parseInt(document.getElementById('freq-slider').value, 10);
+
+      gameState.amplitude = amp;
+      gameState.frequency = freq;
+
+      document.getElementById('amp-val-label').textContent = `${amp}%`;
+      document.getElementById('freq-val-label').textContent = `${freq} Hz`;
+      document.getElementById('wave-readout').textContent = `${freq} Hz • ${amp}% Volume`;
+
+      if (labOsc && labGain && audioCtx) {
+        labOsc.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.02);
+        const targetVol = gameState.audioMuted ? 0 : (amp / 100) * 0.25;
+        labGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.02);
+      }
+
+      checkLabQuests();
+    }
+
+    function checkLabQuests() {
+      // Quest 1: Deep bass (Freq <= 180, Amp >= 75)
+      if (!gameState.questBassDone && gameState.frequency <= 180 && gameState.amplitude >= 75) {
+        gameState.questBassDone = true;
+        document.getElementById('quest-bass-icon').textContent = '✅';
+        document.getElementById('quest-bass').classList.add('glow-gold');
+        playUISound('success');
+        addXP(125);
+        showToast('🔊', 'Deep Bass Wave tuned! High Amplitude + Low Frequency!', '#ffd166');
+      }
+
+      // Quest 2: High pitch rooftop signal (Freq >= 650, Synth ON)
+      if (!gameState.questTrebleDone && gameState.frequency >= 650 && gameState.oscillatorActive) {
+        gameState.questTrebleDone = true;
+        document.getElementById('quest-treble-icon').textContent = '✅';
+        document.getElementById('quest-treble').classList.add('glow-cyan');
+        playUISound('success');
+        addXP(125);
+        showToast('📡', 'High-Frequency Signal beamed! Fast wave cycles!', '#00f5d4');
+      }
+
+      if (gameState.questBassDone && gameState.questTrebleDone) {
+        const nextBtn = document.getElementById('btn-to-act2');
+        nextBtn.disabled = false;
+        nextBtn.textContent = 'NEXT: ENTER ACT 2 (DIGITAL DJ ERA) ➔';
+        nextBtn.className = 'btn-studio px-7 py-4 rounded-2xl font-display font-black text-sm tracking-wider bg-gradient-to-r from-[#00f5d4] to-[#9b5de5] text-[#0b0c10] shadow-[0_0_20px_rgba(0,245,212,0.4)] hover:brightness-110';
+      }
+    }
+
+    /* =========================================================================
+       ACT 2 LOGIC: MATCH THE DJ MOVE & ROOM-SHAKER SUBWOOFER
+       ========================================================================= */
+    function selectActionCard(actionKey) {
+      if (gameState.matchedPairs[actionKey]) return;
+      playUISound('click');
+      gameState.selectedAction = actionKey;
+
+      ['vol_up', 'pitch_high', 'pitch_low', 'stream'].forEach(key => {
+        const btn = document.getElementById(`act-card-${key}`);
+        if (!gameState.matchedPairs[key]) {
+          btn.classList.remove('glow-gold');
+        }
+      });
+
+      document.getElementById(`act-card-${actionKey}`).classList.add('glow-gold');
+    }
+
+    function selectEffectCard(effectKey) {
+      if (gameState.matchedPairs[effectKey]) return;
+
+      if (!gameState.selectedAction) {
+        showToast('👈', 'First tap a DJ Action on the left!', '#ffd166');
+        playUISound('error');
+        return;
+      }
+
+      if (gameState.selectedAction === effectKey) {
+        // Correct Match!
+        gameState.matchedPairs[effectKey] = true;
+        const actBtn = document.getElementById(`act-card-${effectKey}`);
+        const effBtn = document.getElementById(`eff-card-${effectKey}`);
+
+        actBtn.classList.remove('glow-gold');
+        actBtn.classList.add('glow-cyan', 'opacity-80');
+        effBtn.classList.add('glow-cyan', 'opacity-80');
+
+        playSynthChordForMatch(Object.keys(gameState.matchedPairs).length);
+        addXP(75);
+        gameState.selectedAction = null;
+
+        const count = Object.keys(gameState.matchedPairs).length;
+        document.getElementById('match-count').textContent = count;
+
+        if (count >= 2) {
+          const t1 = document.getElementById('turntable-1');
+          t1.classList.add('border-[#00f5d4]', 'vinyl-spinning');
+          t1.classList.remove('border-gray-600');
+        }
+        if (count === 4) {
+          const t2 = document.getElementById('turntable-2');
+          t2.classList.add('border-[#ffd166]', 'vinyl-spinning');
+          t2.classList.remove('border-gray-600');
+          showToast('💿', 'All 4 DJ Moves linked! Dual turntables spinning!', '#00f5d4');
+          checkAct2Complete();
+        }
+      } else {
+        // Wrong Match
+        playUISound('error');
+        showToast('⚡', 'Not quite! Think about how Amplitude & Frequency work.', '#f15bb5');
+      }
+    }
+
+    function playSynthChordForMatch(step) {
+      if (gameState.audioMuted) return;
+      initAudioContext();
+      const notes = [261.63, 329.63, 392.00, 523.25];
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(notes[step - 1] || 440, now);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    }
+
+    function testRoomShaker(option) {
+      initAudioContext();
+      const shakerBox = document.getElementById('room-shaker-box');
+      const feedback = document.getElementById('shaker-feedback');
+
+      // Synthesize audio demonstration for each option
+      if (!gameState.audioMuted) {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (option === 'high_freq') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(820, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (option === 'sub_bass') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(68, now);
+          osc.frequency.linearRampToValueAtTime(48, now + 0.85);
+          gain.gain.setValueAtTime(0.42, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          osc.start(now);
+          osc.stop(now + 0.9);
+        } else if (option === 'low_amp') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(140, now);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        }
+      }
+
+      if (option === 'high_freq') {
+        feedback.innerHTML = `<strong class="text-[#00f5d4]">HIGH FREQUENCY (820 Hz):</strong> Sounds sharp and piercing to your ears, but fast tiny waves don't physically rattle the floor!`;
+      } else if (option === 'low_amp') {
+        feedback.innerHTML = `<strong class="text-[#9b5de5]">LOW AMPLITUDE:</strong> Very low wave energy—barely a whisper in the studio!`;
+      } else if (option === 'sub_bass') {
+        // Trigger physical room shake CSS animation!
+        shakerBox.classList.add('shake-active');
+        setTimeout(() => shakerBox.classList.remove('shake-active'), 950);
+
+        document.getElementById('shaker-opt-sub_bass').classList.add('glow-gold');
+        document.getElementById('shaker-badge').textContent = '✅ ROOM SHAKER UNLOCKED!';
+        document.getElementById('shaker-badge').className = 'px-3 py-1 rounded-full bg-[#ffd166]/20 text-xs font-bold text-[#ffd166]';
+
+        feedback.innerHTML = `<strong class="text-[#ffd166]">BOOM! CORRECT:</strong> <strong>Low Frequency + High Amplitude</strong> creates massive, long bass waves that move lots of air and shake the whole room!`;
+
+        if (!gameState.shakerSolved) {
+          gameState.shakerSolved = true;
+          addXP(150);
+          showToast('💥', 'Sub-bass room shaker mastered!', '#ffd166');
+          checkAct2Complete();
+        }
+      }
+    }
+
+    function checkAct2Complete() {
+      if (Object.keys(gameState.matchedPairs).length === 4 && gameState.shakerSolved) {
+        const btn = document.getElementById('btn-to-act3');
+        btn.disabled = false;
+        btn.textContent = 'NEXT: ENTER ACT 3 (FUTURE DJ BOOTH) ➔';
+        btn.className = 'btn-studio px-7 py-4 rounded-2xl font-display font-black text-sm tracking-wider bg-gradient-to-r from-[#00f5d4] to-[#9b5de5] text-[#0b0c10] shadow-[0_0_20px_rgba(0,245,212,0.4)] hover:brightness-110';
+      }
+    }
+
+    /* =========================================================================
+       ACT 3 LOGIC: MODULAR BOOTH BUILDER & SCIENCE SCANNER
+       ========================================================================= */
+    function setBoothOption(category, label, icon) {
+      playUISound('click');
+      gameState.booth[category] = label;
+
+      // Update stage preview
+      document.getElementById(`stage-icon-${category}`).textContent = icon;
+      document.getElementById(`stage-text-${category}`).textContent = label;
+
+      // Highlight selected option button
+      const opt0 = document.getElementById(`opt-${category}-0`);
+      const opt1 = document.getElementById(`opt-${category}-1`);
+      const isFirst = opt0.textContent.includes(label);
+
+      [opt0, opt1].forEach((btn, idx) => {
+        if ((idx === 0 && isFirst) || (idx === 1 && !isFirst)) {
+          btn.className = 'btn-studio p-3 rounded-xl border-2 border-[#00f5d4] bg-[#00f5d4]/15 text-xs font-bold text-white text-center';
+        } else {
+          btn.className = 'btn-studio p-3 rounded-xl border-2 border-white/10 bg-[#181429] text-xs font-bold text-gray-300 text-center';
+        }
+      });
+    }
+
+    function setScannerTool(tool) {
+      playUISound('click');
+      gameState.scannerTool = tool;
+      const freqBtn = document.getElementById('tool-freq-btn');
+      const ampBtn = document.getElementById('tool-amp-btn');
+
+      if (tool === 'frequency') {
+        freqBtn.className = 'btn-studio px-3.5 py-2 rounded-xl bg-[#00f5d4] text-[#0b0c10] font-display font-bold text-xs flex items-center gap-1.5';
+        ampBtn.className = 'btn-studio px-3.5 py-2 rounded-xl bg-[#181429] border border-[#ffd166]/50 text-[#ffd166] font-display font-bold text-xs flex items-center gap-1.5';
+      } else {
+        ampBtn.className = 'btn-studio px-3.5 py-2 rounded-xl bg-[#ffd166] text-[#0b0c10] font-display font-bold text-xs flex items-center gap-1.5';
+        freqBtn.className = 'btn-studio px-3.5 py-2 rounded-xl bg-[#181429] border border-[#00f5d4]/50 text-[#00f5d4] font-display font-bold text-xs flex items-center gap-1.5';
+      }
+    }
+
+    function scanModule(moduleKey) {
+      const modEl = document.getElementById(`stage-mod-${moduleKey}`);
+      const badgeEl = document.getElementById(`badge-mod-${moduleKey}`);
+
+      if (gameState.scannerTool === 'frequency') {
+        // Frequency controls pitch & radio/broadcast signals
+        if (moduleKey === 'reach' || moduleKey === 'audience') {
+          modEl.classList.add('glow-cyan');
+          badgeEl.textContent = '⭕';
+          badgeEl.classList.remove('hidden');
+          if (!gameState.freqScanned) {
+            gameState.freqScanned = true;
+            addXP(100);
+          }
+          playUISound('success');
+          document.getElementById('scan-freq-status').innerHTML = `⭕ Frequency Ring: <strong class="text-[#00f5d4]">Verified on ${gameState.booth[moduleKey]}!</strong>`;
+          showToast('⭕', 'Frequency Ring locked! Radio & streaming signals rely on frequency waves.', '#00f5d4');
+        } else {
+          playUISound('error');
+          showToast('🔍', 'That gear boosts volume/power! Try scanning Broadcast Reach with the Frequency Ring.', '#9b5de5');
+        }
+      } else {
+        // Amplitude controls volume & power
+        if (moduleKey === 'input' || moduleKey === 'power') {
+          modEl.classList.add('glow-gold');
+          badgeEl.textContent = '⭐';
+          badgeEl.classList.remove('hidden');
+          if (!gameState.ampScanned) {
+            gameState.ampScanned = true;
+            addXP(100);
+          }
+          playUISound('success');
+          document.getElementById('scan-amp-status').innerHTML = `⭐ Amplitude Star: <strong class="text-[#ffd166]">Verified on ${gameState.booth[moduleKey]}!</strong>`;
+          showToast('⭐', 'Amplitude Star stamped! Mixers & energy cores drive sound volume & power.', '#ffd166');
+        } else {
+          playUISound('error');
+          showToast('🔍', 'That module transmits signals! Try scanning Mixer/Controller or Power with the Amplitude Star.', '#9b5de5');
+        }
+      }
+
+      if (gameState.freqScanned && gameState.ampScanned) {
+        const nextBtn = document.getElementById('btn-to-act4');
+        nextBtn.disabled = false;
+        nextBtn.textContent = 'CLAIM YOUR OFFICIAL STEM DJ PASS ➔';
+        nextBtn.className = 'btn-studio px-7 py-4 rounded-2xl font-display font-black text-sm tracking-wider bg-gradient-to-r from-[#00f5d4] via-[#9b5de5] to-[#ffd166] text-[#0b0c10] shadow-[0_0_20px_rgba(0,245,212,0.45)] hover:brightness-110';
+      }
+    }
+
+    /* =========================================================================
+       FINAL ACT: 8-PAD LIVE SAMPLER & PNG DJ PASS GENERATOR
+       ========================================================================= */
+    function triggerPad(index) {
+      initAudioContext();
+      padPulseEnergy = 1.0;
+
+      // Visual pad flash
+      const padEl = document.getElementById(`pad-${index}`);
+      if (padEl) {
+        padEl.classList.add('scale-95', 'brightness-125');
+        setTimeout(() => padEl.classList.remove('scale-95', 'brightness-125'), 130);
+      }
+
+      if (gameState.audioMuted) return;
+      const now = audioCtx.currentTime;
+
+      if (index === 0) {
+        // Kick Drum
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (index === 1) {
+        // Sub-Bass
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(65, now);
+        osc.frequency.linearRampToValueAtTime(52, now + 0.45);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.48);
+      } else if (index === 2) {
+        // Snare Hit (Noise + Tone)
+        const bufferSize = audioCtx.sampleRate * 0.18;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        noise.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+      } else if (index === 3) {
+        // High-Freq Hi-Hat
+        const bufferSize = audioCtx.sampleRate * 0.07;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 7000;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+      } else if (index === 4) {
+        // 880 Hz High Synth
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (index === 5) {
+        // Bass Drop Sweep
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.6);
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.62);
+      } else if (index === 6) {
+        // Laser Signal
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(1200, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } else if (index === 7) {
+        // DJ Chime Chord
+        [523.25, 659.25, 783.99].forEach(freq => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        });
+      }
+    }
+
+    // Keyboard support 1-8 for Live Beat Pads in Act 4
+    window.addEventListener('keydown', (e) => {
+      if (gameState.currentAct === 4 && e.key >= '1' && e.key <= '8') {
+        triggerPad(parseInt(e.key, 10) - 1);
+      }
+    });
+
+    function populateFinalPass() {
+      const invInput = document.getElementById('custom-invention-input').value.trim();
+      gameState.customInvention = invInput || 'Hologram Soundwave Synthesizer';
+
+      const hideoutNames = {
+        rooftop: 'Rooftop Tower',
+        basement: 'Underground Basement',
+        van: 'Secret Mobile Van'
+      };
+
+      document.getElementById('final-xp-display').textContent = `${gameState.xp + 200} XP`;
+      document.getElementById('pass-dj-name').textContent = gameState.djName;
+      document.getElementById('pass-hideout').textContent = hideoutNames[gameState.hideout] || 'Rooftop Tower';
+      document.getElementById('pass-input').textContent = gameState.booth.input;
+      document.getElementById('pass-reach').textContent = gameState.booth.reach;
+      document.getElementById('pass-power').textContent = gameState.booth.power;
+      document.getElementById('pass-invention').textContent = gameState.customInvention;
+    }
+
+    // Export Official DJ Pass as downloadable PNG via offscreen HTML5 Canvas
+    function downloadDJPass() {
+      playUISound('success');
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 900, 520);
+      bgGrad.addColorStop(0, '#0b0c10');
+      bgGrad.addColorStop(0.5, '#181429');
+      bgGrad.addColorStop(1, '#0b0c10');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 900, 520);
+
+      // Outer Neon Border
+      ctx.strokeStyle = '#00f5d4';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, 864, 484);
+
+      // Header Banner
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('SHINE IN STEM • POWER MOVES SERIES', 48, 64);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 38px sans-serif';
+      ctx.fillText('OFFICIAL STEM DJ PASS', 48, 108);
+
+      // DJ Name Highlight Box
+      ctx.fillStyle = 'rgba(0, 245, 212, 0.12)';
+      ctx.fillRect(48, 132, 804, 82);
+      ctx.strokeStyle = '#00f5d4';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(48, 132, 804, 82);
+
+      ctx.fillStyle = '#9b5de5';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('CERTIFIED SOUND ENGINEER', 68, 158);
+
+      ctx.fillStyle = '#00f5d4';
+      ctx.font = '900 32px sans-serif';
+      ctx.fillText(gameState.djName.toUpperCase(), 68, 196);
+
+      // Specs Grid
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '16px sans-serif';
+      ctx.fillText(`• Sound Input: ${gameState.booth.input}`, 48, 258);
+      ctx.fillText(`• Broadcast Reach: ${gameState.booth.reach}`, 48, 292);
+      ctx.fillText(`• Power Source: ${gameState.booth.power}`, 48, 326);
+      ctx.fillText(`• Audience: ${gameState.booth.audience}`, 48, 360);
+
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(`Custom Invention: ${gameState.customInvention}`, 48, 405);
+
+      // Badges Footer
+      const badges = ['🎧 DJ', '🔬 SCIENTIST', '💡 CREATOR', '🌍 CONNECTOR'];
+      badges.forEach((badge, i) => {
+        const bx = 48 + i * 204;
+        ctx.fillStyle = '#1f1938';
+        ctx.fillRect(bx, 434, 190, 44);
+        ctx.strokeStyle = '#9b5de5';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, 434, 190, 44);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(badge, bx + 18, 462);
+      });
+
+      const link = document.createElement('a');
+      link.download = `${gameState.djName.replace(/\s+/g, '_')}_STEM_DJ_Pass.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('⬇️', 'Official STEM DJ Pass downloaded!', '#00f5d4');
+    }
+
+    function resetGame() {
+      location.reload();
+    }
+
+    /* =========================================================================
+       CANVAS ANIMATION LOOPS (Skyline Radio Waves, Oscilloscope, Pad Visualizer)
+       ========================================================================= */
+    function resizeCanvas(id) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = rect.width;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (gameState.currentAct === 1) {
+        resizeCanvas('skyline-canvas');
+        resizeCanvas('oscilloscope-canvas');
+      } else if (gameState.currentAct === 4) {
+        resizeCanvas('pad-visualizer');
+      }
+    });
+
+    let wavePhase = 0;
+
+    function animateCanvases() {
+      // 1. Act 1 Skyline Radio Propagation Canvas
+      if (gameState.currentAct === 1) {
+        const sky = document.getElementById('skyline-canvas');
+        if (sky && sky.width > 0) {
+          const ctx = sky.getContext('2d');
+          const w = sky.width;
+          const h = sky.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Draw stylized city skyline blocks
+          ctx.fillStyle = '#141126';
+          const buildings = [
+            { x: 0.05, w: 0.12, h: 0.55 },
+            { x: 0.20, w: 0.14, h: 0.75 },
+            { x: 0.38, w: 0.10, h: 0.45 },
+            { x: 0.52, w: 0.16, h: 0.80 },
+            { x: 0.72, w: 0.12, h: 0.60 },
+            { x: 0.86, w: 0.11, h: 0.50 }
+          ];
+          buildings.forEach(b => {
+            ctx.fillRect(b.x * w, h - b.h * h, b.w * w, b.h * h);
+          });
+
+          // Draw transmitter origin & expanding radio waves
+          if (gameState.hideout) {
+            let originX = w * 0.58;
+            let originY = h * 0.20;
+            let maxRad = w * 0.55;
+            let waveColor = '#00f5d4';
+
+            if (gameState.hideout === 'basement') {
+              originX = w * 0.27;
+              originY = h * 0.88;
+              maxRad = w * 0.24;
+              waveColor = '#9b5de5';
+            } else if (gameState.hideout === 'van') {
+              originX = w * 0.43 + Math.sin(wavePhase * 0.04) * 35;
+              originY = h * 0.85;
+              maxRad = w * 0.38;
+              waveColor = '#ffd166';
+            }
+
+            radioPulseRadius = (radioPulseRadius + 1.8) % maxRad;
+
+            for (let i = 0; i < 3; i++) {
+              const r = (radioPulseRadius + i * (maxRad / 3)) % maxRad;
+              const alpha = 1 - r / maxRad;
+              ctx.beginPath();
+              ctx.arc(originX, originY, r, 0, Math.PI * 2);
+              ctx.strokeStyle = waveColor;
+              ctx.globalAlpha = alpha * 0.85;
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+
+            // Transmitter beacon dot
+            ctx.fillStyle = waveColor;
+            ctx.beginPath();
+            ctx.arc(originX, originY, 7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 2. Act 1 Real-Time Oscilloscope Canvas
+        const oscCanvas = document.getElementById('oscilloscope-canvas');
+        if (oscCanvas && oscCanvas.width > 0) {
+          const ctx = oscCanvas.getContext('2d');
+          const w = oscCanvas.width;
+          const h = oscCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Center axis line
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, h / 2);
+          ctx.lineTo(w, h / 2);
+          ctx.stroke();
+
+          // Sine wave driven by Amplitude & Frequency
+          const ampPx = (gameState.amplitude / 100) * (h * 0.42);
+          const cycles = (gameState.frequency / 110) * 2.2;
+          wavePhase += (gameState.frequency / 220) * 0.09;
+
+          ctx.beginPath();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = gameState.oscillatorActive ? '#00f5d4' : '#9b5de5';
+
+          for (let x = 0; x < w; x++) {
+            const normX = x / w;
+            const y = h / 2 + Math.sin(normX * Math.PI * 2 * cycles + wavePhase) * ampPx;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // 3. Act 4 Live Beat Pad Visualizer
+      if (gameState.currentAct === 4) {
+        const padCanvas = document.getElementById('pad-visualizer');
+        if (padCanvas && padCanvas.width > 0) {
+          const ctx = padCanvas.getContext('2d');
+          const w = padCanvas.width;
+          const h = padCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          padPulseEnergy *= 0.92;
+          const bars = 32;
+          const barW = w / bars;
+
+          for (let i = 0; i < bars; i++) {
+            const noise = Math.sin(i * 0.5 + wavePhase * 0.2) * 0.5 + 0.5;
+            const barH = Math.max(6, (padPulseEnergy * h * 0.85 * noise) + 6);
+            ctx.fillStyle = i % 2 === 0 ? '#00f5d4' : '#9b5de5';
+            ctx.fillRect(i * barW + 2, h - barH, barW - 4, barH);
+          }
+          wavePhase += 0.15;
+        }
+      }
+
+      requestAnimationFrame(animateCanvases);
+    }
+
+    window.onload = function () {
+      animateCanvases();
+    };
+  </script>
+</body>
+</html>
